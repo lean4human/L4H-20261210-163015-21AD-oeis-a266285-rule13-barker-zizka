@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-163015-21AD-oeis-a266285-rule13-barker-zizka",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove the following five formulas for the number of ON cells in the specified window.\n\nColin Barker’s formulas are a closed form, a recurrence, and an ordinary generating function.\n\n$$\n\\begin{aligned}\na(n)&=\\frac{(-1)^n(3-2n)+4n+1}{4} &&(n\\in\\mathbb N),\\\\\na(n)&=2a(n-2)-a(n-4) &&(n\\in\\mathbb N,\\ n>3),\\\\\n\\sum_{n\\ge 0}a(n)x^n&=\\frac{1+x+2x^3}{(1-x)^2(1+x)^2}.\n\\end{aligned}\n$$\n\nThe closed form is an identity in $\\mathbb Q$ and the recurrence is an identity in $\\mathbb Z$. The ordinary generating function is interpreted in $\\mathbb Z[[x]]$, where its denominator is invertible because its coefficient at degree zero is $1$.\n\nCtibor O. Zizka’s formulas give the counts at even and odd times.\n\n$$\na(2n)=n+1,\\qquad a(2n+1)=3n+1\\qquad(n\\in\\mathbb N).\n$$",
+          "title": "Barker and Zizka’s conjectures on Rule 13 ON-cell counts (OEIS A266285)",
+          "value": "The five identities describe how one ON cell in Rule 13 produces different growth rates for the number of ON cells at even and odd times."
+        },
+        "zh": {
+          "statement": "证明下列关于指定窗口内亮格数的五条公式。\n\nColin Barker 提出了闭式、递推式和普通生成函数。\n\n$$\n\\begin{aligned}\na(n)&=\\frac{(-1)^n(3-2n)+4n+1}{4} &&(n\\in\\mathbb N),\\\\\na(n)&=2a(n-2)-a(n-4) &&(n\\in\\mathbb N,\\ n>3),\\\\\n\\sum_{n\\ge 0}a(n)x^n&=\\frac{1+x+2x^3}{(1-x)^2(1+x)^2}.\n\\end{aligned}\n$$\n\n闭式是在 $\\mathbb Q$ 中的等式，递推式是在 $\\mathbb Z$ 中的等式。普通生成函数在 $\\mathbb Z[[x]]$ 中理解，分母的零次项系数为 $1$，因而可逆。\n\nCtibor O. Zizka 给出了偶数时刻和奇数时刻的计数公式。\n\n$$\na(2n)=n+1,\\qquad a(2n+1)=3n+1\\qquad(n\\in\\mathbb N).\n$$",
+          "title": "Barker 与 Zizka 关于第 13 号元胞自动机亮格数的猜想（OEIS A266285）",
+          "value": "这五条公式刻画了第 13 号规则从单个亮格出发时，偶数时刻与奇数时刻的窗口亮格数如何以不同速率增长。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Colin Barker",
+          "Ctibor O. Zizka"
+        ],
+        "locator": "A266285, FORMULA, three formulas under “Conjectures from Colin Barker, Dec 28 2015 and Apr 14 2019” and two under “Conjecture from Ctibor O. Zizka, Mar 11 2025”. The title, OFFSET, and MATHEMATICA fields specify the single seed, the starting index, and the counting window.",
+        "path": "README.md",
+        "prior_credit": "Robert Price created A266285. Colin Barker contributed the closed form, recurrence and generating function in postings dated 2015 and 2019. Ctibor O. Zizka contributed the even and odd formulas in 2025. Henryk Fukś’s 2023 Appendix B formula for the full Rule 13 evolution implies the window counts on specialization to a single seed. The fixed Trureturing theorem proves all five identities for that evolution.",
+        "revision": "d0a74e3d24c00d135ce6749a06cebeda14e46d3c",
+        "sha256": "3d6afaa54af5cca903e939a79d4763de15a297faecdaf6fe3102b46910837c40"
+      },
+      "state": "preparing",
+      "target_digest": "6733cb26f5aa6991389cc8796887917c3c95ba301eae7b55e45ff9155b75d2fc"
+    }
+  }
 }
