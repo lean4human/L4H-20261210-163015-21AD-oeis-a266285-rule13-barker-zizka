@@ -24,6 +24,30 @@
           "value": "这五条公式刻画了第 13 号规则从单个亮格出发时，偶数时刻与奇数时刻的窗口亮格数如何以不同速率增长。"
         }
       },
+      "review": {
+        "boundary_cases": "Time starts at zero and the window includes both endpoints. The recurrence starts at n = 4. The even count includes a(0), the odd count starts at a(1) and the generating function includes the constant coefficient.",
+        "correspondence": {
+          "conclusion": "The Lean proposition requires all five equalities. The generating function is the product equality obtained using a denominator with unit constant coefficient.",
+          "correspondence": "The target matches the closed form over ℚ, recurrence over ℤ, generating function over ℤ[[X]], and both parity counts over ℕ.",
+          "definitions": "The OEIS title, OFFSET and Mathematica code give the single seed, index zero and window. Target.lean uses the standard Rule 13 bit convention, Boolean states and an integer lattice.",
+          "hypotheses": "The automaton begins with one ON cell at the origin and updates all sites simultaneously. The recurrence alone carries the guard n > 3.",
+          "reviewer": "site-review-uTZui2rZbP3200gdYrn80ZWbSo3ub2-2PWDio1NzGaQ",
+          "scope": "The target covers all five assertions in the FORMULA field for the ON count. Other row encodings and OFF counts are contextual cross-references.",
+          "source_statement": "OEIS A266285, archived HTML lines 247–259, gives three Barker formulas and two Zizka formulas about one sequence."
+        },
+        "dependencies": "The frozen target depends on Mathlib for numbers, finite intervals, finite cardinality and formal series. The proposed solution separately cites the pinned Rule13OnCellCount.result.",
+        "domains": "Time and the count use natural numbers and positions use integers. State is Boolean. The closed form uses ℚ, the recurrence uses ℤ, and the generating function uses formal power series over ℤ.",
+        "evidence": {
+          "audit_sha256": "d5c9e1762b807fa4b74716d95c11ec6c748819d3a5a5e7c68f4b33552da762a6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2ba00c73f1b920ba39c45bca1176dd968fa4b2d669fa6c706e8eff3621ced623"
+        },
+        "nonvacuity": "The initial seed supplies a(0) = 1, every update applies to three defined sites, and every observed window is finite. The recurrence guard has instances starting at n = 4.",
+        "preparer": "site-publication-d0a74e3d24c00d135ce6749a06cebeda14e46d3c",
+        "reviewer": "site-review-uTZui2rZbP3200gdYrn80ZWbSo3ub2-2PWDio1NzGaQ",
+        "source_sha256": "3d6afaa54af5cca903e939a79d4763de15a297faecdaf6fe3102b46910837c40",
+        "target_digest": "6733cb26f5aa6991389cc8796887917c3c95ba301eae7b55e45ff9155b75d2fc"
+      },
       "source": {
         "authors": [
           "Colin Barker",
@@ -35,7 +59,7 @@
         "revision": "d0a74e3d24c00d135ce6749a06cebeda14e46d3c",
         "sha256": "3d6afaa54af5cca903e939a79d4763de15a297faecdaf6fe3102b46910837c40"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6733cb26f5aa6991389cc8796887917c3c95ba301eae7b55e45ff9155b75d2fc"
     }
   }
