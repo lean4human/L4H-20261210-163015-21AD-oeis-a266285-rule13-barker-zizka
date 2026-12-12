@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Time zero is in the domain, and integer positions include the origin and sites on both sides.",
+      "clause": "integer-lattice-and-time",
+      "conclusion": "The type ℕ → ℤ → Bool gives a full row at each time for use in the window count.",
+      "definitions": "The row takes a time in ℕ and a position in ℤ and returns a Boolean. True represents the state 1.",
+      "dependencies": "The row type uses the standard natural numbers, integers, and Boolean values used by the update rule.",
+      "hypotheses": "OEIS OFFSET starts the sequence at zero. The Mathematica input gives a background of zeros around a single ON seed.",
+      "nonvacuity": "The state at the origin at time zero is part of the model, and the recursion gives a row at each later time.",
+      "quantifiers": "The state is defined at every integer site and every natural time, including time zero.",
+      "scope_and_credit": "This is the common evolution in the title and Mathematica example of Robert Price’s A266285 entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The origin is ON and both the negative and positive sites are OFF initially.",
+      "clause": "single-seed",
+      "conclusion": "The zero-time branch implements the source initial configuration centered at the origin.",
+      "definitions": "The base branch returns true precisely when the integer position r equals zero.",
+      "dependencies": "The base branch uses decidable equality of integers and supplies the input to the successor branch.",
+      "hypotheses": "The source initializes the automaton with the pattern {{1}, 0}, with one ON cell in a zero background.",
+      "nonvacuity": "The decidable equality test supplies the stated configuration and the sole ON cell is actually present.",
+      "quantifiers": "The displayed initial state specifies the value at every integer site at time zero.",
+      "scope_and_credit": "The single-seed assumption is given by the OEIS entry title and the Mathematica implementation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Neighborhood 000 uses the units bit, which is ON. All integer neighbors remain in the row domain.",
+      "clause": "rule-13-synchronous-update",
+      "conclusion": "Nat.testBit returns the bit of 13 at the neighborhood index, with the units bit at index zero.",
+      "definitions": "The left, center and right values are read at r − 1, r and r + 1 in Target.lean line 12. Their bit weights are 4, 2 and 1.",
+      "dependencies": "The successor branch uses the preceding full row, and the count applies the generic row function to a266285Rule13.",
+      "hypotheses": "The rule is Wolfram elementary rule 13, specified as rule=13 in the OEIS Mathematica code.",
+      "nonvacuity": "The Boolean neighborhood yields a valid bit index between zero and seven for every site.",
+      "quantifiers": "For each natural time and integer site, the successor branch reads three values from the same preceding row.",
+      "scope_and_credit": "The Rule 13 convention is the one used by the OEIS entry and the fixed Trureturing rule declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the interval has the origin alone. At each n both endpoints are included.",
+      "clause": "inclusive-window-count",
+      "conclusion": "The resulting natural number is a(n) from A266285 for the specified time and centered window.",
+      "definitions": "Finset.Icc forms the closed integer interval and filter selects exactly the true cells before card counts them.",
+      "dependencies": "The count uses the full-line evolution and the fixed Rule 13 update before restricting the sites to the window.",
+      "hypotheses": "The Mathematica row number k corresponds to time k − 1. The Take endpoints retain the 2k − 1 central cells.",
+      "nonvacuity": "Every such interval contains the origin and is finite, and the initial window count is one.",
+      "quantifiers": "For every natural time n, count the ON sites at integer positions from −n through n inclusive.",
+      "scope_and_credit": "The window comes from the Mathematica Take in A266285. It is used for all five formulas.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the rational right side equals one, the single ON cell in the initial window.",
+      "clause": "barker-closed-form",
+      "conclusion": "The numerator is the signed term (−1)^n times (3 − 2n) plus 4n + 1, with the entire sum divided by 4.",
+      "definitions": "a(n) is the ON count from the shared window. The natural count is cast to ℚ for the divided expression.",
+      "dependencies": "The rational cast retains signed arithmetic in the numerator and exact division by four.",
+      "hypotheses": "The shared single seed, whole-line update and window apply to every n. The displayed domain is all natural indices.",
+      "nonvacuity": "The natural index zero lies in the quantified domain and supplies an initial instance of the equality.",
+      "quantifiers": "The equality is universal over natural n, with zero included according to the entry offset.",
+      "scope_and_credit": "This is the first assertion under Colin Barker’s byline in the A266285 FORMULA field, archived HTML line 249.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first covered index is n = 4, where the offsets are 2 and 0.",
+      "clause": "barker-recurrence",
+      "conclusion": "The count at n is twice the count at n − 2 minus the count at n − 4.",
+      "definitions": "Both offsets refer to the same window count at earlier times. The equation is in ℤ so the outer subtraction is signed.",
+      "dependencies": "Natural subtraction is used only for the guarded index offsets. The cast on the left fixes integer arithmetic for the equality.",
+      "hypotheses": "The source restriction n > 3 is the exact guard. It ensures both offsets are valid natural indices.",
+      "nonvacuity": "There are natural indices satisfying the guard, starting with n = 4.",
+      "quantifiers": "For every natural index n the recurrence is asserted under the guard 3 < n.",
+      "scope_and_credit": "This is Colin Barker’s recurrence in the A266285 FORMULA field, archived HTML line 251.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero is included. Its coefficient is a(0) = 1 and the denominator also has constant coefficient one.",
+      "clause": "barker-generating-function",
+      "conclusion": "Multiplication by this denominator gives 1 + X + 2X^3, which is equivalent to the displayed quotient in ℤ[[X]].",
+      "definitions": "PowerSeries.mk forms the series with coefficient a(n) cast to ℤ at degree n, and X is the formal indeterminate.",
+      "dependencies": "This is the ordinary formal generating function. The multiplication uses the formal power series ring over ℤ.",
+      "hypotheses": "The denominator (1 − X)^2(1 + X)^2 has constant coefficient one, a unit of ℤ.",
+      "nonvacuity": "The count sequence defines a formal series and the unit denominator makes the quotient well-defined over the integers.",
+      "quantifiers": "The equality of formal series compares all natural degree coefficients, starting at degree zero.",
+      "scope_and_credit": "This is Colin Barker’s G.f. assertion in the A266285 FORMULA field, archived HTML line 253.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case n = 0 gives time zero and count one, as specified by the seed.",
+      "clause": "zizka-even-count",
+      "conclusion": "The count at time 2n equals n + 1, with the addition outside the index.",
+      "definitions": "The same ON-window count is evaluated at the even time 2n. The resulting equality is in ℕ.",
+      "dependencies": "This conjunct uses the same count and natural time domain as Barker’s three assertions.",
+      "hypotheses": "The shared single-seed Rule 13 model applies. The argument 2n supplies the even time with no extra restriction.",
+      "nonvacuity": "The quantified domain contains zero and positive parameters and describes the full even subsequence.",
+      "quantifiers": "The equality applies for every natural parameter n and thus covers all even times 2n.",
+      "scope_and_credit": "This is Ctibor O. Zizka’s even-time assertion from 11 March 2025, archived HTML line 257.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case n = 0 gives time one and count one, the second term in the source data.",
+      "clause": "zizka-odd-count",
+      "conclusion": "The count at time 2n + 1 is 3n + 1. The multiplier three acts on the parameter n.",
+      "definitions": "The same natural-valued ON-window count is evaluated at the odd time 2n + 1.",
+      "dependencies": "This conjunct uses natural arithmetic and the same whole-line evolution and window count as the preceding clauses.",
+      "hypotheses": "The shared single-seed Rule 13 model applies to the whole odd subsequence starting at time one.",
+      "nonvacuity": "The parameter zero supplies the first odd time and each subsequent natural parameter gives another odd time.",
+      "quantifiers": "The equality applies for every natural parameter n and thus covers all odd times 2n + 1.",
+      "scope_and_credit": "This is Ctibor O. Zizka’s odd-time assertion from 11 March 2025, archived HTML line 259.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2ba00c73f1b920ba39c45bca1176dd968fa4b2d669fa6c706e8eff3621ced623",
+  "repository": "lean4human/L4H-20261210-163015-21AD-oeis-a266285-rule13-barker-zizka",
+  "reviewer_operation": "site-review-uTZui2rZbP3200gdYrn80ZWbSo3ub2-2PWDio1NzGaQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS title, OFFSET and Mathematica example specify the one-seed automaton, time indexing and central observation window. Archived FORMULA lines 247–259 contain five separately identifiable assertions, all included in the positive conjunction. The frozen README retains the three Barker expressions, both Zizka expressions and the recurrence guard. Target.lean implements the stated model and all five expressions, using multiplication by the unit denominator for the ordinary generating function. The OEIS cross-references describe related sequences and the companion counts.",
+  "source_digest": "3d6afaa54af5cca903e939a79d4763de15a297faecdaf6fe3102b46910837c40",
+  "target_id": "proposition"
+}
